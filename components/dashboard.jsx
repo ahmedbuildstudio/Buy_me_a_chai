@@ -477,7 +477,10 @@ const dashboard = () => {
     const slug = slugMatch ? slugMatch[1] : null;
 
     if (slug && slug !== 'yourname') {
-      window.open('/' + slug, '_blank');
+      const origin = typeof window !== 'undefined' ? window.location.origin : process.env.NEXT_PUBLIC_APP_URL || '';
+      const absoluteUrl = `${origin}/${slug}`;
+      // Use direct navigation instead of popup to avoid popup blockers
+      window.location.href = absoluteUrl;
     } else {
       showToast('Set up your creator page first to preview it.', 'error');
     }
@@ -573,7 +576,7 @@ const dashboard = () => {
   const pageSlug = session?.user?.pageSlug || session?.user?.username || (session?.user?.name
     ? session.user.name.toLowerCase().replace(/\s+/g, '')
     : 'creator');
-  const pageLink = `bymeachai.com/${pageSlug}`;
+  const pageLink = `${process.env.NEXT_PUBLIC_APP_URL || window.location.origin}/${pageSlug}`;
   const avatarSrc = session?.user?.profileImage || session?.user?.image || 'https://api.dicebear.com/7.x/avataaars/svg?seed=Creator&backgroundColor=F5F1E8';
   const avatarAlt = `${userName} avatar`;
 

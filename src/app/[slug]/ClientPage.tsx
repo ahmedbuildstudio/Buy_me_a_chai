@@ -37,6 +37,7 @@ interface ClientPageProps {
 
 export default function ClientPage({ user, slug }: ClientPageProps) {
     const [customAmount, setCustomAmount] = useState('');
+    const [activeAmount, setActiveAmount] = useState<number | null>(null);
     const [supporterName, setSupporterName] = useState('');
     const [supporterMessage, setSupporterMessage] = useState('');
 
@@ -60,14 +61,9 @@ export default function ClientPage({ user, slug }: ClientPageProps) {
 
     const goals = Array.isArray(user.goals) ? user.goals : [];
 
-    const handleQuickAmount = (amount: number, e: React.MouseEvent<HTMLButtonElement>) => {
+    const handleQuickAmount = (amount: number) => {
+        setActiveAmount(activeAmount === amount ? null : amount);
         setCustomAmount(amount.toString());
-        document.querySelectorAll('.quick-amount').forEach(btn => {
-            btn.classList.remove('ring-2', 'ring-chai-500', 'ring-offset-2', 'bg-chai-300');
-            btn.classList.add('bg-chai-50');
-        });
-        e.currentTarget.classList.add('ring-2', 'ring-chai-500', 'ring-offset-2', 'bg-chai-300');
-        e.currentTarget.classList.remove('bg-chai-50');
     };
 
     const handleSupport = () => {
@@ -128,23 +124,35 @@ export default function ClientPage({ user, slug }: ClientPageProps) {
 
                             {/* Quick Amount Buttons */}
                             <div className="grid grid-cols-3 gap-4 mb-6">
-                                <button 
-                                    className="quick-amount rounded-3xl border border-chai-200 bg-chai-50 p-5 text-left transition hover:border-chai-300 hover:bg-chai-100"
-                                    onClick={(e) => handleQuickAmount(50, e)}
+                                <button
+                                    onClick={() => handleQuickAmount(50)}
+                                    className={`quick-amount rounded-3xl border p-5 text-left transition ${
+                                        activeAmount === 50
+                                            ? 'ring-2 ring-chai-500 ring-offset-2 bg-chai-300'
+                                            : 'border-chai-200 bg-chai-50 hover:border-chai-300 hover:bg-chai-100'
+                                    }`}
                                 >
                                     <p className="text-xs font-medium uppercase tracking-[0.2em] text-chai-500">1 Chai</p>
                                     <p className="mt-3 text-2xl font-semibold text-chai-900">₹50</p>
                                 </button>
-                                <button 
-                                    className="quick-amount rounded-3xl border border-chai-200 bg-chai-50 p-5 text-left transition hover:border-chai-300 hover:bg-chai-100"
-                                    onClick={(e) => handleQuickAmount(150, e)}
+                                <button
+                                    onClick={() => handleQuickAmount(150)}
+                                    className={`quick-amount rounded-3xl border p-5 text-left transition ${
+                                        activeAmount === 150
+                                            ? 'ring-2 ring-chai-500 ring-offset-2 bg-chai-300'
+                                            : 'border-chai-200 bg-chai-50 hover:border-chai-300 hover:bg-chai-100'
+                                    }`}
                                 >
                                     <p className="text-xs font-medium uppercase tracking-[0.2em] text-chai-500">3 Chai</p>
                                     <p className="mt-3 text-2xl font-semibold text-chai-900">₹150</p>
                                 </button>
-                                <button 
-                                    className="quick-amount rounded-3xl border border-chai-200 bg-chai-50 p-5 text-left transition hover:border-chai-300 hover:bg-chai-100"
-                                    onClick={(e) => handleQuickAmount(250, e)}
+                                <button
+                                    onClick={() => handleQuickAmount(250)}
+                                    className={`quick-amount rounded-3xl border p-5 text-left transition ${
+                                        activeAmount === 250
+                                            ? 'ring-2 ring-chai-500 ring-offset-2 bg-chai-300'
+                                            : 'border-chai-200 bg-chai-50 hover:border-chai-300 hover:bg-chai-100'
+                                    }`}
                                 >
                                     <p className="text-xs font-medium uppercase tracking-[0.2em] text-chai-500">5 Chai</p>
                                     <p className="mt-3 text-2xl font-semibold text-chai-900">₹250</p>
@@ -162,10 +170,7 @@ export default function ClientPage({ user, slug }: ClientPageProps) {
                                         value={customAmount}
                                         onChange={(e) => {
                                             setCustomAmount(e.target.value);
-                                            document.querySelectorAll('.quick-amount').forEach(btn => {
-                                                btn.classList.remove('ring-2', 'ring-chai-500', 'ring-offset-2', 'bg-chai-300');
-                                                btn.classList.add('bg-chai-50');
-                                            });
+                                            setActiveAmount(null);
                                         }}
                                         className="w-full border-none bg-transparent text-3xl font-extrabold text-chai-900 focus:outline-none focus:ring-0 focus:border-transparent p-0 placeholder:text-gray-400 placeholder:font-medium placeholder:text-base"
                                         placeholder="Enter custom amount..."
@@ -202,7 +207,7 @@ export default function ClientPage({ user, slug }: ClientPageProps) {
                             </div>
 
                             {/* Support Button */}
-                            <button 
+                            <button
                                 className="mt-8 w-full rounded-[1.75rem] bg-chai-800 px-6 py-4 text-lg font-semibold text-white shadow-soft hover:bg-chai-900 transition"
                                 onClick={handleSupport}
                             >
